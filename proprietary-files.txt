@@ -1126,7 +1126,6 @@ odm/lib64/libtriplecam_optical_zoom_control.so
 odm/lib64/libtriplecam_video_optical_zoom.so
 odm/lib64/libwatermark_photo.so
 odm/lib64/vendor.oplus.hardware.cameraextension-V1-service-impl.so
-odm/lib64/vendor.oplus.hardware.cammidasservice-V1-ndk_platform.so
 odm/lib64/vendor.oplus.hardware.orms@1.0.so
 odm/lib64/vendor.oplus.hardware.sendextcamcmd-V1-service-impl.so
 odm/lib64/vendor.oplus.hardware.urcc-V1-ndk_platform.so
@@ -1314,11 +1313,15 @@ vendor/lib64/libsynx.so
 vendor/lib64/libtfestriping.so
 vendor/lib64/libthreadutils.so
 vendor/lib64/libubifocus.so
-vendor/lib64/vendor.oplus.hardware.cameraextension-V1-ndk_platform.so
 vendor/lib64/vendor.oplus.hardware.cammidasservice@1.0.so
 vendor/lib64/vendor.oplus.hardware.sendextcamcmd-V2-ndk_platform.so
 vendor/lib64/vendor.qti.hardware.camera.aon@1.0-service-impl.so
 vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so
+
+# Camera Midas Service
+odm/bin/hw/vendor.oplus.hardware.cammidasservice-V1-service
+odm/etc/init/vendor.oplus.hardware.cammidasservice-V1-service.rc
+odm/etc/vintf/manifest/manifest_oplus_cammidasservice_aidl.xml
 
 # Camera firmware
 vendor/firmware/CAMERA_ICP.b00
@@ -1373,7 +1376,16 @@ odm/vendor/firmware/goodixfp.b05
 odm/vendor/firmware/goodixfp.b06
 odm/vendor/firmware/goodixfp.b07
 odm/vendor/firmware/goodixfp.mdt
-vendor/lib64/vendor.oplus.hardware.commondcs-V1-ndk_platform.so
+odm/vendor/firmware/goodixfp.b00:odm/firmware/goodixfp.b00
+odm/vendor/firmware/goodixfp.b01:odm/firmware/goodixfp.b01
+odm/vendor/firmware/goodixfp.b02:odm/firmware/goodixfp.b02
+odm/vendor/firmware/goodixfp.b03:odm/firmware/goodixfp.b03
+odm/vendor/firmware/goodixfp.b04:odm/firmware/goodixfp.b04
+odm/vendor/firmware/goodixfp.b05:odm/firmware/goodixfp.b05
+odm/vendor/firmware/goodixfp.b06:odm/firmware/goodixfp.b06
+odm/vendor/firmware/goodixfp.b07:odm/firmware/goodixfp.b07
+odm/vendor/firmware/goodixfp.mdt:odm/firmware/goodixfp.mdt
+#vendor/lib64/vendor.oplus.hardware.commondcs-V1-ndk_platform.so
 
 # Iris
 odm/etc/inparm/irissoft/inParm.lst
@@ -1430,9 +1442,9 @@ odm/etc/sensor/config/waipio_qrd_sx933x_down_0.json
 odm/etc/sensor/sensor_config.json
 
 # Vibrator
+vendor/lib64/libaacvibrator.so
+vendor/lib64/vendor.aac.hardware.richtap.vibrator-V1-ndk_platform.so
 odm/etc/aac_richtap.config
-odm/lib64/libaacvibrator.so
-odm/lib64/vendor.aac.hardware.richtap.vibrator-V1-ndk_platform.so
 odm/lib64/vendor.oplus.hardware.lmvibrator@1.0.so
 
 # WiFi
@@ -1451,3 +1463,5 @@ odm/etc/wifi/regdb.bin
 odm/etc/wifi/regdb_version
 odm/etc/wifi/sar-vendor-cmd.xml
 odm/etc/wifi/wifisar.cfg
+odm/vendor/etc/wifi/WCNSS_qcom_cfg.ini
+vendor/etc/wifi/qca6490/WCNSS_qcom_cfg.ini

@@ -1,6 +1,17 @@
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
-
 <displayConfiguration>
+    <densityMapping>
+      <density>
+            <height>2412</height>
+            <width>1080</width>
+            <density>420</density>
+        </density>
+        <density>
+            <height>3216</height>
+            <width>1440</width>
+            <density>560</density>
+        </density>
+    </densityMapping>
     <!-- root node for HBM-->
     <highBrightnessMode enabled="true">
         <!-- Transition point brightness from normal to HBM mode -->

@@ -1,0 +1,7 @@
+runtime_resource_overlay {
+    name: "Oneplus-wly-Frameworks-Res-Overlay",
+    theme: "Oneplus-wly-Frameworks-Res-Overlay",
+    certificate: "platform",
+    sdk_version: "current",
+    product_specific: true,
+}

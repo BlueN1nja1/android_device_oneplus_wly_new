@@ -5,6 +5,9 @@ ro.infinity.soc=Snapdragon® 8 Gen 1
 ro.infinity.display=3216x1440, 120 Hz
 ro.infinity.camera=48MP + 50MP + 8MP + 32MP
 
+# DPI
+ro.sf.lcd_density=560
+
 # Force the modem into low-power states immediately after data transmission
 persist.env.fastdorm.enabled=true
 persist.fd.sc.starts.btime=250

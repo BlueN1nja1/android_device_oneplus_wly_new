@@ -111,18 +111,23 @@ blob_fixups: blob_fixups_user_type = {
         .clear_symbol_version('remote_register_buf'),
     ('odm/lib64/libarcsoft_dual_sat.so', 'odm/lib64/libarcsoft_dual_zoomtranslator.so', 'odm/lib64/libarcsoft_triple_sat.so', 'odm/lib64/libarcsoft_triple_zoomtranslator.so'): blob_fixup()
         .add_needed('libc++_shared.so'),
-    'odm/lib64/libextensionlayer.so': blob_fixup()
-        .replace_needed('libziparchive.so', 'libziparchive_odm.so'),
+('odm/lib64/libextensionlayer.so', 'vendor/lib64/hw/com.qti.chi.override.so'): blob_fixup()
+        .replace_needed('libziparchive.so', 'libziparchive_odm.so')
+        .replace_needed('vendor.oplus.hardware.osense.client-V1-ndk_platform.so', 'vendor.oplus.hardware.osense.client-V1-ndk.so')
+        .replace_needed('vendor.oplus.hardware.performance-V1-ndk_platform.so', 'vendor.oplus.hardware.performance-V1-ndk.so'),
+
     'vendor/etc/libnfc-nci.conf': blob_fixup()
         .regex_replace('NFC_DEBUG_ENABLED=1', 'NFC_DEBUG_ENABLED=0'),
     'vendor/etc/libnfc-nxp.conf': blob_fixup()
         .regex_replace('(NXPLOG_.*_LOGLEVEL)=0x03', '\\1=0x02')
         .regex_replace('NFC_DEBUG_ENABLED=1', 'NFC_DEBUG_ENABLED=0'),
-    'vendor/lib64/libmidasserviceintf_aidl.so': blob_fixup()
+    (
+        'odm/bin/hw/vendor.oplus.hardware.cammidasservice-V1-service',
+        'vendor/lib64/libmidasserviceintf_aidl.so',
+    ): blob_fixup()
         .replace_needed('android.frameworks.stats-V1-ndk_platform.so', 'android.frameworks.stats-V1-ndk.so'),
     (
         'odm/lib64/vendor.oplus.hardware.cameraextension-V1-service-impl.so',
-        'odm/lib64/libextensionlayer.so',
         'odm/lib64/camera/com.qti.sensor.imx615.so',
         'odm/lib64/camera/com.qti.sensor.imx789.so',
         'odm/lib64/camera/com.qti.sensor.ov08a10.so',
@@ -160,7 +165,6 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/com.qti.feature2.generic.so',
         'vendor/lib64/com.qualcomm.mcx.linearmapper.so',
         'vendor/lib64/hw/camera.qcom.so',
-        'vendor/lib64/hw/com.qti.chi.override.so',
         'vendor/lib64/com.qti.chiusecaseselector.so',
         'vendor/lib64/libcamerapostproc.so',
         'vendor/lib64/com.qualcomm.mcx.policy.xr.so',

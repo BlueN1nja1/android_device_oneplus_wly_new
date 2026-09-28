@@ -3,19 +3,28 @@
 # ==============================================================================
 
 on boot
-    # We MUST let the X2 and Mid cores completely power off to save voltage
+    # Fast power collapse for Gold and Prime cores
     write /sys/devices/system/cpu/cpu4/core_ctl/enable 1
     write /sys/devices/system/cpu/cpu7/core_ctl/enable 1
 
-    # Delay the ramp-up (up_rate_limit) so background tasks don't cause heat spikes.
-    # Increase the down-ramp (down_rate_limit) so UI feels smooth once it's fast.
-    write /sys/devices/system/cpu/cpufreq/policy0/schedutil/up_rate_limit_us 500
-    write /sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us 20000
-    write /sys/devices/system/cpu/cpufreq/policy4/schedutil/up_rate_limit_us 1000
-    write /sys/devices/system/cpu/cpufreq/policy7/schedutil/up_rate_limit_us 2000
+    # Schedutil: Immediate frequency drop on idle to kill static leakage heat
+    write /sys/devices/system/cpu/cpufreq/policy0/schedutil/up_rate_limit_us 1000
+    write /sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us 2000
+    write /sys/devices/system/cpu/cpufreq/policy4/schedutil/up_rate_limit_us 2000
+    write /sys/devices/system/cpu/cpufreq/policy4/schedutil/down_rate_limit_us 2000
+    write /sys/devices/system/cpu/cpufreq/policy7/schedutil/up_rate_limit_us 4000
+    write /sys/devices/system/cpu/cpufreq/policy7/schedutil/down_rate_limit_us 2000
 
-    # Drop idle timer from 64ms to 50ms. GPU will sleep faster after a frame is drawn.
-    write /sys/class/kgsl/kgsl-3d0/idle_timer 50
+    # CORE ISOLATION: Route background bloat away from Gold/Prime cores entirely
+    write /dev/cpuset/background/cpus 0-3
+    write /dev/cpuset/system-background/cpus 0-3
+
+    # UCLAMP: Hard-cap background tasks so they cannot request frequency boosts
+    write /dev/cpuctl/background/cpu.uclamp.max 0
+    write /dev/cpuctl/system-background/cpu.uclamp.max 15
+
+    # Base GPU idle timer
+    write /sys/class/kgsl/kgsl-3d0/idle_timer 40
     write /sys/class/devfreq/soc:qcom,cpu-cpu-llcc-bw/governor "bw_hwmon"
     write /sys/class/devfreq/soc:qcom,cpu-llcc-ddr-bw/governor "bw_hwmon"
 
@@ -33,41 +42,52 @@ on boot
 # PROFILE 1: DEVELOPMENT / ADB TETHERED (Max Thermal Protection)
 # ------------------------------------------------------------------------------
 on property:sys.usb.state=*adb*
-    # Park the X2 completely. You don't need the Prime core for compiling/testing via adb.
     write /sys/devices/system/cpu/cpu7/online 0
-
-    # Cap Mid cores to an efficient 2.0GHz
     write /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq 2000000
-
     write /sys/class/kgsl/kgsl-3d0/max_pwrlevel 3
-    write /dev/cpuctl/background/cpu.uclamp.max 10
+
+    # Revert Gaming values
+    write /sys/class/power_supply/battery/constant_charge_current_max -1
+    write /dev/cpuctl/top-app/cpu.uclamp.min 0
 
 
 # ------------------------------------------------------------------------------
 # PROFILE 2: DAILY DRIVING (Cool & Efficient 120Hz)
 # ------------------------------------------------------------------------------
 on property:sys.usb.state=mtp && property:sys.performance.profile=0
-
-    # Allow X2 to wake up, but cap it at the efficiency cliff (2.4GHz)
+    # Enable Prime core and allow Race-to-Sleep. Do NOT underclock.
     write /sys/devices/system/cpu/cpu7/online 1
-    write /sys/devices/system/cpu/cpufreq/policy7/scaling_max_freq 2496000
+    write /sys/devices/system/cpu/cpufreq/policy7/scaling_max_freq 2995200
 
-    # Unlock Mid cores
+    # Restore Gold cores to maximum
     write /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq 2496000
 
+    # Mid-tier GPU ceiling for UI rendering without heavy thermal output
     write /sys/class/kgsl/kgsl-3d0/max_pwrlevel 2
-    write /dev/cpuctl/background/cpu.uclamp.max 20
+    write /sys/class/kgsl/kgsl-3d0/idle_timer 40
+
+    # Revert Gaming values
+    write /sys/class/power_supply/battery/constant_charge_current_max -1
+    write /dev/cpuctl/top-app/cpu.uclamp.min 0
 
 
 # ------------------------------------------------------------------------------
-# PROFILE 3: GAMING (Unleashed Performance)
+# PROFILE 3: GAMING (Unleashed Performance, Active Thermal Mitigation)
 # ------------------------------------------------------------------------------
 on property:sys.performance.profile=1
-
     # Unlock everything
     write /sys/devices/system/cpu/cpu7/online 1
     write /sys/devices/system/cpu/cpufreq/policy7/scaling_max_freq 2995200
     write /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq 2496000
-
     write /sys/class/kgsl/kgsl-3d0/max_pwrlevel 0
-    write /dev/cpuctl/background/cpu.uclamp.max 30
+
+    # Prevent Frame Drops: Guarantee a 30% minimum performance floor for the game
+    # This stops the scheduler from downclocking too far during lighter scenes.
+    write /dev/cpuctl/top-app/cpu.uclamp.min 30
+
+    # Inter-Frame GPU Sleep: The Adreno 730 finishes frames in ~5ms.
+    # Sleep the GPU immediately while waiting for the next frame to drop temps.
+    write /sys/class/kgsl/kgsl-3d0/idle_timer 15
+
+# Limit charging current to 1.2A (~6W) during gaming instead of full VOOC/SuperVOOC
+write /sys/class/power_supply/battery/constant_charge_current_max 1200000

@@ -9,10 +9,6 @@ include device/oneplus/sm8450-common/BoardConfigCommon.mk
 
 DEVICE_PATH := device/oneplus/wly
 
-# Disable excess rubbish
-#TARGET_FORCE_PREBUILT_DISPLAY_HAL := true
-#TARGET_EXCLUDES_LIVEDISPLAY_SDM := true
-
 # HIDL
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DEVICE_PATH)/framework_compatibility_matrix.xml
 DEVICE_MANIFEST_FILE += $(DEVICE_PATH)/manifest.xml
@@ -28,6 +24,7 @@ PRODUCT_SOONG_NAMESPACES += hardware/qcom-caf/bootctrl
 # Recovery
 TARGET_RECOVERY_DENSITY := xxhdpi
 TARGET_RECOVERY_UI_MARGIN_HEIGHT := 126
+TARGET_OTA_ASSERT_DEVICE := wly,OP516FL1
 
 # Include the proprietary files BoardConfig.
 include vendor/oneplus/wly/BoardConfigVendor.mk
