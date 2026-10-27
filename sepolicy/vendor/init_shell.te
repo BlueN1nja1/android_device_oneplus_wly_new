@@ -1,0 +1,6 @@
+allow vendor_qti_init_shell vendor_file:file execute_no_trans;
+allow vendor_qti_init_shell proc_pid_max:file { read open getattr };
+dontaudit vendor_qti_init_shell init:file read;
+dontaudit vendor_qti_init_shell self:capability sys_ptrace;
+dontaudit vendor_qti_init_shell { dm_device loop_device }:blk_file getattr;
+dontaudit vendor_qti_init_shell { mnt_user_file metadata_file linkerconfig_file shell_data_file }:dir getattr;

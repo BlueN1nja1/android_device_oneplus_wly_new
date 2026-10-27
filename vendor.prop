@@ -24,8 +24,6 @@ vendor.display.enable_default_color_mode=1
 ro.surface_flinger.has_wide_color_display=true
 ro.surface_flinger.has_HDR_display=true
 ro.surface_flinger.use_color_management=true
-ro.surface_flinger.latch_presentation_time_offset_ms=10
-debug.sf.frame_rate_multiple=120
 
 # Radio
 persist.radio.multisim.config=dsds

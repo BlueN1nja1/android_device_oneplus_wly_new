@@ -1,0 +1,2 @@
+allow hal_lineage_health_default vendor_oplus_chg:dir search;
+allow hal_lineage_health_default vendor_oplus_chg:file { read write open getattr };

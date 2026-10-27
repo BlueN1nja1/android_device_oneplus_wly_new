@@ -1,0 +1,2 @@
+allow vendor_hal_usb_qti vendor_oplus_chg:dir search;
+allow vendor_hal_usb_qti vendor_oplus_chg:file { read open getattr };
