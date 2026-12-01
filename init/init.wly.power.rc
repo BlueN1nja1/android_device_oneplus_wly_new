@@ -1,93 +1,117 @@
 # ==============================================================================
-# wly Thermal & Performance Profiles
+# wly Thermal & Performance Profiles (SM8450 / WALT Governor)
+# ==============================================================================
+# Profiles controlled via sys.performance.profile:
+#   0 = Daily Driving (Cool & Smooth 120Hz - Default)
+#   1 = Gaming (Zero Core-Isolation Stutter + Sustained Efficiency)
+#   2 = ADB Debugging / Hot Environment (Max Cooling & Charging Pause)
 # ==============================================================================
 
-on boot
-    # Fast power collapse for Gold and Prime cores
-    write /sys/devices/system/cpu/cpu4/core_ctl/enable 1
-    write /sys/devices/system/cpu/cpu7/core_ctl/enable 1
+on property:sys.boot_completed=1 && property:vendor.post_boot.parsed=1
+    # WALT governor rate limits: fast ramp-up, hold warm across 16.6ms/22ms frame gaps
+    write /sys/devices/system/cpu/cpufreq/policy0/walt/up_rate_limit_us 500
+    write /sys/devices/system/cpu/cpufreq/policy0/walt/down_rate_limit_us 20000
+    write /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq 307200
 
-    # Schedutil: Immediate frequency drop on idle to kill static leakage heat
-    write /sys/devices/system/cpu/cpufreq/policy0/schedutil/up_rate_limit_us 1000
-    write /sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us 2000
-    write /sys/devices/system/cpu/cpufreq/policy4/schedutil/up_rate_limit_us 2000
-    write /sys/devices/system/cpu/cpufreq/policy4/schedutil/down_rate_limit_us 2000
-    write /sys/devices/system/cpu/cpufreq/policy7/schedutil/up_rate_limit_us 4000
-    write /sys/devices/system/cpu/cpufreq/policy7/schedutil/down_rate_limit_us 2000
+    write /sys/devices/system/cpu/cpufreq/policy4/walt/up_rate_limit_us 500
+    write /sys/devices/system/cpu/cpufreq/policy4/walt/down_rate_limit_us 20000
 
-    # CORE ISOLATION: Route background bloat away from Gold/Prime cores entirely
+    write /sys/devices/system/cpu/cpufreq/policy7/walt/up_rate_limit_us 500
+    write /sys/devices/system/cpu/cpufreq/policy7/walt/down_rate_limit_us 20000
+
+    # Light touch boost for UI without spiking Gold/Prime
+    write /proc/sys/walt/input_boost/input_boost_freq "960000 0 0 0 0 0 0 0"
+    write /proc/sys/walt/input_boost/input_boost_ms 40
+
+    # CORE ISOLATION: Keep background work on Silver cores (0-3)
     write /dev/cpuset/background/cpus 0-3
     write /dev/cpuset/system-background/cpus 0-3
+    write /dev/cpuset/restricted/cpus 0-3
 
-    # UCLAMP: Hard-cap background tasks so they cannot request frequency boosts
-    write /dev/cpuctl/background/cpu.uclamp.max 0
-    write /dev/cpuctl/system-background/cpu.uclamp.max 15
+    # UCLAMP: Cap background tasks at 20%/30% (never 0, preventing priority-inversion hangs)
+    write /dev/cpuctl/background/cpu.uclamp.max 20
+    write /dev/cpuctl/system-background/cpu.uclamp.max 30
 
-    # Base GPU idle timer
-    write /sys/class/kgsl/kgsl-3d0/idle_timer 40
-    write /sys/class/devfreq/soc:qcom,cpu-cpu-llcc-bw/governor "bw_hwmon"
-    write /sys/class/devfreq/soc:qcom,cpu-llcc-ddr-bw/governor "bw_hwmon"
-
-    write /sys/block/zram0/comp_algorithm lz4
+    # Override post_boot-taro.sh swappiness (100 -> 60) and quiet printk
     write /proc/sys/vm/swappiness 60
-
-    # Disable verbose kernel logging to reduce I/O heat
-    stop oplus_log
-    stop log_main
-    stop log_system
     write /proc/sys/kernel/printk "3 4 1 3"
 
+    # Activate Default Daily Cool Profile
+    setprop sys.performance.profile 0
+
 
 # ------------------------------------------------------------------------------
-# PROFILE 1: DEVELOPMENT / ADB TETHERED (Max Thermal Protection)
+# PROFILE 0: DAILY DRIVING (Cool & Smooth 120Hz + Casual Games)
 # ------------------------------------------------------------------------------
-on property:sys.usb.state=*adb*
-    write /sys/devices/system/cpu/cpu7/online 0
-    write /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq 2000000
+on property:vendor.post_boot.parsed=1 && property:sys.performance.profile=0
+    # Keep 2 Gold cores always ready to prevent hotplug stutter; allow Prime to park only when truly idle
+    write /sys/devices/system/cpu/cpu4/core_ctl/enable 1
+    write /sys/devices/system/cpu/cpu4/core_ctl/min_cpus 2
+    write /sys/devices/system/cpu/cpu4/core_ctl/busy_up_thres 45
+    write /sys/devices/system/cpu/cpu4/core_ctl/busy_down_thres 25
+    write /sys/devices/system/cpu/cpu4/core_ctl/offline_delay_ms 1000
+
+    write /sys/devices/system/cpu/cpu7/core_ctl/enable 1
+    write /sys/devices/system/cpu/cpu7/core_ctl/min_cpus 0
+    write /sys/devices/system/cpu/cpu7/core_ctl/busy_up_thres 60
+    write /sys/devices/system/cpu/cpu7/core_ctl/busy_down_thres 35
+    write /sys/devices/system/cpu/cpu7/core_ctl/offline_delay_ms 1000
+
+    write /sys/devices/system/cpu/cpu7/online 1
+    write /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq 2227200
+    write /sys/devices/system/cpu/cpufreq/policy7/scaling_max_freq 2380800
+    # Cap 1 step below 818MHz voltage cliff (fast enough for 120Hz/Subway Surfers without scorching)
+    write /sys/class/kgsl/kgsl-3d0/max_pwrlevel 1
+    write /sys/class/kgsl/kgsl-3d0/idle_timer 80
+    write /dev/cpuctl/top-app/cpu.uclamp.min 5
+    write /dev/cpuctl/top-app/cpu.uclamp.max max
+    write /sys/class/oplus_chg/battery/mmi_charging_enable 1
+    write /sys/class/power_supply/battery/constant_charge_current_max 3000000
+
+
+# ------------------------------------------------------------------------------
+# PROFILE 1: GAMING (Zero Isolation Latency + Sustained Thermals)
+# ------------------------------------------------------------------------------
+on property:vendor.post_boot.parsed=1 && property:sys.performance.profile=1
+    # Disable core isolation in gaming: PSCI idle saves power without hotplug frame drops
+    write /sys/devices/system/cpu/cpu4/core_ctl/min_cpus 3
+    write /sys/devices/system/cpu/cpu4/core_ctl/enable 0
+    write /sys/devices/system/cpu/cpu7/core_ctl/min_cpus 1
+    write /sys/devices/system/cpu/cpu7/core_ctl/enable 0
+
+    write /sys/devices/system/cpu/cpu7/online 1
+    # Keep Gold & Prime just below Samsung 4nm's top voltage cliff for sustained FPS
+    write /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq 2227200
+    write /sys/devices/system/cpu/cpufreq/policy7/scaling_max_freq 2515200
+    # Start at max_pwrlevel 1 (avoid 818MHz heat cliff); compare vs 0 only if GPU-bound & <40C
+    write /sys/class/kgsl/kgsl-3d0/max_pwrlevel 1
+    write /sys/class/kgsl/kgsl-3d0/idle_timer 80
+    # Keep main game/render threads off Silver cores during bursty frames (Subway Surfers City)
+    write /dev/cpuctl/top-app/cpu.uclamp.min 20
+    write /dev/cpuctl/top-app/cpu.uclamp.max max
+    write /sys/class/oplus_chg/battery/mmi_charging_enable 1
+    write /sys/class/power_supply/battery/constant_charge_current_max 1000000
+
+
+# ------------------------------------------------------------------------------
+# PROFILE 2: ADB DEBUGGING / HOT ENVIRONMENT (Maximum Cooling)
+# ------------------------------------------------------------------------------
+on property:vendor.post_boot.parsed=1 && property:sys.performance.profile=2
+    write /sys/devices/system/cpu/cpu4/core_ctl/enable 1
+    write /sys/devices/system/cpu/cpu4/core_ctl/min_cpus 1
+    write /sys/devices/system/cpu/cpu4/core_ctl/busy_up_thres 68
+    write /sys/devices/system/cpu/cpu4/core_ctl/busy_down_thres 40
+    write /sys/devices/system/cpu/cpu7/core_ctl/enable 1
+    write /sys/devices/system/cpu/cpu7/core_ctl/min_cpus 0
+    write /sys/devices/system/cpu/cpu7/core_ctl/busy_up_thres 75
+    write /sys/devices/system/cpu/cpu7/core_ctl/busy_down_thres 50
+
+    write /sys/devices/system/cpu/cpu7/online 1
+    write /sys/devices/system/cpu/cpufreq/policy7/scaling_max_freq 1497600
+    write /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq 1651200
+    write /dev/cpuctl/top-app/cpu.uclamp.min 0
+    write /dev/cpuctl/top-app/cpu.uclamp.max 60
     write /sys/class/kgsl/kgsl-3d0/max_pwrlevel 3
-
-    # Revert Gaming values
-    write /sys/class/power_supply/battery/constant_charge_current_max -1
-    write /dev/cpuctl/top-app/cpu.uclamp.min 0
-
-
-# ------------------------------------------------------------------------------
-# PROFILE 2: DAILY DRIVING (Cool & Efficient 120Hz)
-# ------------------------------------------------------------------------------
-on property:sys.usb.state=mtp && property:sys.performance.profile=0
-    # Enable Prime core and allow Race-to-Sleep. Do NOT underclock.
-    write /sys/devices/system/cpu/cpu7/online 1
-    write /sys/devices/system/cpu/cpufreq/policy7/scaling_max_freq 2995200
-
-    # Restore Gold cores to maximum
-    write /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq 2496000
-
-    # Mid-tier GPU ceiling for UI rendering without heavy thermal output
-    write /sys/class/kgsl/kgsl-3d0/max_pwrlevel 2
-    write /sys/class/kgsl/kgsl-3d0/idle_timer 40
-
-    # Revert Gaming values
-    write /sys/class/power_supply/battery/constant_charge_current_max -1
-    write /dev/cpuctl/top-app/cpu.uclamp.min 0
-
-
-# ------------------------------------------------------------------------------
-# PROFILE 3: GAMING (Unleashed Performance, Active Thermal Mitigation)
-# ------------------------------------------------------------------------------
-on property:sys.performance.profile=1
-    # Unlock everything
-    write /sys/devices/system/cpu/cpu7/online 1
-    write /sys/devices/system/cpu/cpufreq/policy7/scaling_max_freq 2995200
-    write /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq 2496000
-    write /sys/class/kgsl/kgsl-3d0/max_pwrlevel 0
-
-    # Prevent Frame Drops: Guarantee a 30% minimum performance floor for the game
-    # This stops the scheduler from downclocking too far during lighter scenes.
-    write /dev/cpuctl/top-app/cpu.uclamp.min 30
-
-    # Inter-Frame GPU Sleep: The Adreno 730 finishes frames in ~5ms.
-    # Sleep the GPU immediately while waiting for the next frame to drop temps.
-    write /sys/class/kgsl/kgsl-3d0/idle_timer 15
-
-# Limit charging current to 1.2A (~6W) during gaming instead of full VOOC/SuperVOOC
-write /sys/class/power_supply/battery/constant_charge_current_max 1200000
+    write /sys/class/kgsl/kgsl-3d0/idle_timer 50
+    write /sys/class/oplus_chg/battery/mmi_charging_enable 0
+    write /sys/class/power_supply/battery/constant_charge_current_max 500000
