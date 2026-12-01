@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2021-2025 The LineageOS Project
+# Copyright (C) 2021-2026 The LineageOS Project
 #
 # SPDX-License-Identifier: Apache-2.0
 #
@@ -36,11 +36,10 @@ $(call inherit-product-if-exists, vendor/oplus/camera/opluscamera.mk)
 
 # Display
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/display/displayconfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_4630946358012694401.xml
+    $(LOCAL_PATH)/configs/display/displayconfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_4630946358012694402.xml
 
 $(call soong_config_set_bool,qtidisplay,oplus_udfps,true)
 $(call soong_config_set,qtidisplay,pxlw_vendor_namespace,vendor/oneplus/sm8450-common)
-
 $(call soong_config_set_bool,OPLUS_LINEAGE_LIVEDISPLAY_HAL,ENABLE_AF,true)
 $(call soong_config_set_bool,OPLUS_LINEAGE_LIVEDISPLAY_HAL,ENABLE_AB,false)
 $(call soong_config_set_bool,OPLUS_LINEAGE_LIVEDISPLAY_HAL,ENABLE_DM,false)
@@ -48,17 +47,18 @@ $(call soong_config_set_bool,OPLUS_LINEAGE_LIVEDISPLAY_HAL,ENABLE_PA,true)
 $(call soong_config_set_bool,OPLUS_LINEAGE_LIVEDISPLAY_HAL,ENABLE_SE,true)
 $(call soong_config_set_bool,OPLUS_LINEAGE_LIVEDISPLAY_HAL,ENABLE_HTPR,true)
 
-# Sepolicy
-BOARD_SEPOLICY_DIRS += \
-    device/oneplus/wly/sepolicy \
-    device/oneplus/wly/sepolicy/vendor
-
-SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += \
-    device/oneplus/wly/sepolicy/system_ext/private
-
-# Force proprietary display HAL stack over open-source CAF
+# Fingerprint
 PRODUCT_PACKAGES += \
-    vendor.qti.hardware.display.composer-service
+    android.hardware.biometrics.fingerprint@2.3-service.oplus
+
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.fingerprint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.fingerprint.xml
+
+$(call soong_config_set,surfaceflinger,udfps_lib,//hardware/oplus:libudfps_extension.oplus)
+
+# Flashlight
+PRODUCT_COPY_FILES += \
+    device/oneplus/wly/init/init.wly.torch.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.wly.torch.rc
 
 # Jelly
 PRODUCT_PACKAGES += \
@@ -66,19 +66,10 @@ PRODUCT_PACKAGES += \
 
 # NFC
 PRODUCT_PACKAGES += \
-    com.android.nfcservices \
     android.hardware.nfc-service.nxp \
     com.android.nfc_extras \
-    SecureElement \
     libbase_shim_nfc \
     Tag
-
-# NXP NFC specific packages
-PRODUCT_PACKAGES += \
-    nfc_nci.nxp.default \
-    libnfc-nci \
-    libnfc_nci_jni \
-    libnfc_nxp_ext_lib
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.nfc.ese.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.ese.xml \
@@ -95,7 +86,7 @@ DEVICE_PACKAGE_OVERLAYS += \
     $(LOCAL_PATH)/overlay-infinity
 
 PRODUCT_PACKAGES += \
-    FrameworksResOverlay \
+    KeyHandlerResTarget \
     OPlusFrameworksResTarget \
     OPlusSettingsProviderResTarget \
     OPlusSettingsResTarget \
@@ -103,15 +94,11 @@ PRODUCT_PACKAGES += \
 
 # Performance Tweaks
 PRODUCT_COPY_FILES += \
-    device/oneplus/wly/init/init.wly.power.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.wly.power.rc
+    device/oneplus/wly/init/init.wly.power.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.wly.power.rc
 
 # PowerShare
 PRODUCT_PACKAGES += \
     vendor.lineage.powershare-service.oplus
-
-# Ril Jumpstarter protocol
-PRODUCT_COPY_FILES += \
-    device/oneplus/wly/rootdir/etc/init.wly.radio.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.wly.radio.rc
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
@@ -123,11 +110,6 @@ PRODUCT_PACKAGES += \
 
 # Inherit from the common OEM chipset makefile.
 $(call inherit-product, device/oneplus/sm8450-common/common.mk)
-
-# Display defaults
-# Allow LTPO-style fallback to 24 Hz when the workload does not need 120 Hz.
-$(call soong_config_set,surfaceflinger,frame_rate_category_high,120)
-$(call soong_config_set,surfaceflinger,frame_rate_category_min,24)
 
 # Inherit from the proprietary files makefile.
 $(call inherit-product, vendor/oneplus/wly/wly-vendor.mk)
