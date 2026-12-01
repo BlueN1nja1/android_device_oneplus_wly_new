@@ -1,2 +1,3 @@
-allow vendor_hal_usb_qti vendor_oplus_chg:dir search;
-allow vendor_hal_usb_qti vendor_oplus_chg:file { read open getattr };
+allow vendor_hal_usb_qti vendor_oplus_chg:dir r_dir_perms;
+allow vendor_hal_usb_qti vendor_oplus_chg:file r_file_perms;
+allow vendor_hal_usb_qti vendor_oplus_chg:lnk_file r_file_perms;

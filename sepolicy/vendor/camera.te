@@ -1,0 +1,6 @@
+get_prop(oplus_mdm_feature, vendor_camera_prop)
+get_prop(vendor_vppservice, vendor_camera_prop)
+get_prop(mediacodec, vendor_camera_prop)
+get_prop(vendor_qti_init_shell, vendor_camera_prop)
+get_prop(subsystem_daemon, vendor_camera_prop)
+get_prop(hal_audio_default, vendor_camera_prop)

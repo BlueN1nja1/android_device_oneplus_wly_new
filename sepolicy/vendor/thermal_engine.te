@@ -1,0 +1,6 @@
+allow vendor_thermal-engine sysfs_gpu:dir r_dir_perms;
+allow vendor_thermal-engine sysfs_gpu:file r_file_perms;
+allow vendor_thermal-engine sysfs_gpu:lnk_file r_file_perms;
+allow vendor_thermal-engine vendor_sysfs_kgsl:dir r_dir_perms;
+allow vendor_thermal-engine vendor_sysfs_kgsl:file r_file_perms;
+allow vendor_thermal-engine vendor_sysfs_kgsl:lnk_file r_file_perms;

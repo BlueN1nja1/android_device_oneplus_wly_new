@@ -1,1 +1,5 @@
+allow init vendor_sysfs_kgsl:file w_file_perms;
 allow init vendor_default_prop:property_service set;
+allow init sysfs_devices_system_cpu:file w_file_perms;
+allow init sysfs_gpu:lnk_file r_file_perms;
+allow init proc:file w_file_perms;

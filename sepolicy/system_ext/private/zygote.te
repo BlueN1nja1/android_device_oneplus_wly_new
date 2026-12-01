@@ -1,1 +1,1 @@
-allow zygote proc_pid_max:file { read open getattr };
+allow zygote proc_pid_max:file r_file_perms;
