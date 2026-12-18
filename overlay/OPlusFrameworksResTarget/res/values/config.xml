@@ -364,8 +364,8 @@
          -->
     <string translatable="false" name="config_mainBuiltInDisplayCutoutRectApproximation">
         M 0,0
-        H 204
-        V 140
+        H 230
+        V 110
         H 0
         Z
         @left

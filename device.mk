@@ -90,7 +90,15 @@ PRODUCT_PACKAGES += \
     OPlusFrameworksResTarget \
     OPlusSettingsProviderResTarget \
     OPlusSettingsResTarget \
-    OPlusSystemUIResTarget
+    OPlusSystemUIResTarget \
+    OPlusWifiResTarget
+
+# Disable Crapware from EVER being installed by Googelle
+PRODUCT_PRODUCT_PROPERTIES += \
+    setupwizard.feature.show_pai_screen_in_main_flow=false
+
+PRODUCT_COPY_FILES += \
+    device/oneplus/wly/configs/sysconfig/wly-gms-overrides.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/wly-gms-overrides.xml
 
 # Performance Tweaks
 PRODUCT_COPY_FILES += \

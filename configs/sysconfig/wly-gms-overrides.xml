@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+    <!-- Make sure that GMS won't force the shitty Gemini Button feature -->
+    <component-override package="com.google.android.pixel.setupwizard">
+        <component class=".user.GesturalNavWrapper" enabled="false" />
+    </component-override>
+
+    <!-- Disable Setup Wizard PAI wrapper -->
+    <component-override package="com.google.android.setupwizard">
+        <component class=".account.PaiWrapper" enabled="false" />
+    </component-override>
+
+    <!-- Disable Play Store background PAI/VPA downloader & post-setup prompts -->
+    <component-override package="com.android.vending">
+        <component class="com.google.android.finsky.setupui.VpaSelectionActivity" enabled="false" />
+        <component class="com.google.android.finsky.setupui.VpaSelectionOptionalStepActivity" enabled="false" />
+        <component class="com.google.android.finsky.setup.notifiers.PaiNotificationInteractionReceiver" enabled="false" />
+    </component-override>
+</config>
