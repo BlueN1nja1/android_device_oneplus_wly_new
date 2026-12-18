@@ -286,7 +286,7 @@
     <ctl name="VA_DEC3 MODE" value="ADC_DEFAULT" />
 
     <!-- OPLUS_FEATURE_RINGTONE_HAPTIC Add for set haptics vmax value -->
-    <ctl name="Haptics Amplitude Step" value="174" />
+    <ctl name="Haptics Amplitude Step" value="195" />
 
     <!-- defaults for mmap record -->
 
