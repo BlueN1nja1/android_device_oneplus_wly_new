@@ -4,12 +4,12 @@
         <density default="true">
             <height>2412</height>
             <width>1080</width>
-            <density>450</density>
+            <density>420</density>
         </density>
         <density>
             <height>3216</height>
             <width>1440</width>
-            <density>600</density>
+            <density>560</density>
         </density>
     </densityMapping>
     <screenBrightnessMap interpolation="linear">
@@ -42,10 +42,10 @@
             </point>
         </sdrHdrRatioMap>
     </highBrightnessMode>
-    <screenBrightnessRampFastDecrease>0.06</screenBrightnessRampFastDecrease>
-    <screenBrightnessRampFastIncrease>0.06</screenBrightnessRampFastIncrease>
-    <screenBrightnessRampSlowDecrease>0.04</screenBrightnessRampSlowDecrease>
-    <screenBrightnessRampSlowIncrease>0.04</screenBrightnessRampSlowIncrease>
-    <screenBrightnessRampIncreaseMaxMillis>3000</screenBrightnessRampIncreaseMaxMillis>
-    <screenBrightnessRampDecreaseMaxMillis>3000</screenBrightnessRampDecreaseMaxMillis>
+    <screenBrightnessRampFastDecrease>0.7047244</screenBrightnessRampFastDecrease>
+    <screenBrightnessRampFastIncrease>0.7047244</screenBrightnessRampFastIncrease>
+    <screenBrightnessRampSlowDecrease>0.24</screenBrightnessRampSlowDecrease>
+    <screenBrightnessRampSlowIncrease>0.24</screenBrightnessRampSlowIncrease>
+    <screenBrightnessRampIncreaseMaxMillis>2000</screenBrightnessRampIncreaseMaxMillis>
+    <screenBrightnessRampDecreaseMaxMillis>2000</screenBrightnessRampDecreaseMaxMillis>
 </displayConfiguration>
