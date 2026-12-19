@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WizardScript xmlns:wizard="http://schemas.android.com/apk/res/com.google.android.setupwizard" wizard:version="2">
+    <WizardAction id="check_device_management" wizard:ifLifecycle="default" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.CHECK_DEVICE_MANAGEMENT;end" wizard:node="contract:com.google.android.setupwizard.contract.provision.CheckDeviceManagementContract">
+        <result wizard:name="device_owner" wizard:resultCode="123" wizard:action="END_OF_SCRIPT" />
+        <result wizard:action="check_play_early_update_status" />
+    </WizardAction>
+    <WizardAction id="check_play_early_update_status" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.CHECK_PLAY_EU_STATUS;end" wizard:node="contract:com.google.android.setupwizard.contract.update.CheckPlayEarlyUpdateContract">
+    </WizardAction>
+    <WizardAction id="esim_setup_final_hold" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.android.setupwizard.ESIM_SETUP;i.setup_type=5;end" wizard:node="contract:com.google.android.setupwizard.contract.carrier.EsimSetupWrapperContract" />
+    <WizardAction id="start_restore" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.ACTION_START_RESTORE;end" wizard:node="contract:com.google.android.setupwizard.contract.restore.StartRestoreWrapperContract">
+        <result wizard:name="demo_mode" wizard:resultCode="101" wizard:action="demo_mode_flow" />
+        <result wizard:name="oem_restore" wizard:resultCode="102" wizard:action="oem_restore_after_add_account" />
+        <result>
+            <NextAction wizard:action="check_os_migration" />
+            <NextAction wizard:action="check_transfer_status" />
+        </result>
+    </WizardAction>
+    <WizardAction id="check_transfer_status" wizard:node="contract:com.google.android.libraries.onboarding.contracts.restore.CheckTransferStatusTaskContract">
+        <dependencies>
+            <allOf>
+                <dependency wizard:action="orchestrated_play_early_update_task" />
+            </allOf>
+        </dependencies>
+        <result>
+            <YieldControl />
+        </result>
+    </WizardAction>
+    <WizardAction id="demo_mode_flow" wizard:ifLifecycle="default" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.DEMO_MODE;end" wizard:node="contract:com.google.android.setupwizard.contract.restore.DemoModeWrapperContract">
+        <result wizard:name="admin_integrated_flow" wizard:resultCode="103" wizard:action="END_OF_SCRIPT" />
+        <result wizard:action="exit" />
+    </WizardAction>
+    <WizardAction id="check_os_migration" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.android.setupwizard.CHECK_OS_MIGRATION;end" wizard:node="contract:com.google.android.setupwizard.contract.osmigration.CheckOsMigrationContract">
+        <result wizard:name="os_migration_flow" wizard:resultCode="101" wizard:action="quick_start_transfer_account_flow" />
+        <result wizard:action="common_setup_flow" />
+    </WizardAction>
+    <WizardAction id="quick_start_transfer_account_flow" wizard:script="android.resource://com.google.android.pixel.setupwizard/raw/wizard_script_quick_start_transfer_account_flow" />
+    <WizardAction id="check_device_management_after_account_setup" wizard:ifLifecycle="default" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.CHECK_DEVICE_MANAGEMENT;end" wizard:node="contract:com.google.android.setupwizard.contract.provision.CheckDeviceManagementContract">
+        <result wizard:name="device_owner" wizard:resultCode="123" wizard:action="END_OF_SCRIPT" />
+    </WizardAction>
+    <WizardAction id="oem_restore_after_add_account" />
+    <WizardAction id="common_setup_flow" wizard:flow="WithConnectionFlow" wizard:script="android.resource://com.google.android.pixel.setupwizard/raw/wizard_script_common_flow" />
+    <WizardAction id="mfm_check" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.ACCOUNT_CHECK;end" wizard:node="contract:com.google.android.setupwizard.contract.account.AccountCheckContract">
+        <result wizard:name="no_accounts_added" wizard:resultCode="1" wizard:action="personal_safety" />
+    </WizardAction>
+    <WizardAction id="family_space_pre_sync" wizard:ifLifecycle="default" wizard:uri="intent:#Intent;action=com.google.android.pixel.setupwizard.FAMILY_SPACE_PRE_SYNC;end" wizard:node="contract:com.google.android.libraries.onboarding.contracts.pixelsetupwizard.FamilySpacePreSyncContract" />
+    <WizardAction id="gms_account_checkin" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.GMS_ACCOUNT_CHECKIN;B.checkAccountCheckin=true;end" wizard:node="contract:com.google.android.setupwizard.contract.network.GmsAccountCheckinContract" />
+    <WizardAction id="decision_point" wizard:ifLifecycle="default" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.HALFWAY_DECISION;end" wizard:node="contract:com.google.android.setupwizard.contract.user.DecisionPointWrapperContract">
+        <result wizard:name="skip" wizard:resultCode="1" wizard:action="personal_safety" />
+    </WizardAction>
+    <WizardAction id="minors_setup_checker" wizard:ifLifecycle="default" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.android.setupwizard.CHECK_MINORS_SETUP_STATUS;end" wizard:node="contract:com.google.android.setupwizard.contract.minorssetup.CheckMinorsSetupStatusContract">
+        <result wizard:name="minors_setup_flow" wizard:resultCode="103" wizard:action="minors_setup_personalization_flow" />
+    </WizardAction>
+    <WizardAction id="personalization_flow" wizard:script="android.resource://com.google.android.pixel.setupwizard/raw/wizard_script_common_personalization_flow">
+        <result wizard:action="AFTER_PERSONALIZATION" />
+    </WizardAction>
+    <WizardAction id="minors_setup_personalization_flow" wizard:script="android.resource://com.google.android.pixel.setupwizard/raw/wizard_script_minors_setup_personalization_flow">
+        <result wizard:action="AFTER_PERSONALIZATION" />
+    </WizardAction>
+    <WizardAction id="personal_safety" wizard:ifLifecycle="default" wizard:uri="intent:#Intent;package=com.google.android.apps.safetyhub;action=com.google.android.apps.safetyhub.setupflow.safetysuw.SAFETY;end" wizard:node="contract:com.google.android.libraries.onboarding.contracts.safetyhub.SatelliteAndCarCrashDetectionContract">
+    </WizardAction>
+    <WizardAction id="suggested_actions" wizard:ifLifecycle="deferred" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.SUGGESTED_ACTIONS;end" wizard:node="contract:com.google.android.libraries.onboarding.contracts.setupwizard.user.SuggestedActionsWrapperContract" />
+    <WizardAction id="AFTER_PERSONALIZATION" wizard:ifLifecycle="default" />
+    <WizardAction id="check_os_migration_after_finish_restore" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.android.setupwizard.CHECK_OS_MIGRATION;end" wizard:node="contract:com.google.android.setupwizard.contract.osmigration.CheckOsMigrationContract">
+        <result wizard:name="os_migration_flow" wizard:resultCode="101" wizard:action="quick_start_esim_transfer" />
+        <result wizard:action="load_launcher_layout" />
+    </WizardAction>
+    <WizardAction id="quick_start_esim_transfer" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.QUICK_START_ESIM_SETUP;B.com.android.onboarding.showFinalScreenOnBreakout=true;end" wizard:node="contract:com.google.android.setupwizard.contract.carrier.QuickSetupEsimSetupWrapperContract">
+        <result wizard:action="sim_carrier_setup" />
+    </WizardAction>
+    <WizardAction id="sim_carrier_setup" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.android.setupwizard.CARRIER_SETUP;B.com.android.onboarding.canUseBackgroundTasks=false;B.isEsimFirst=true;B.com.android.onboarding.showFinalScreenOnBreakout=true;end" wizard:node="contract:com.google.android.setupwizard.contract.carrier.CarrierSetupWrapperContract">
+        <result wizard:name="all_subscriptions_completed" wizard:resultCode="98765" wizard:action="final_sim_setup" />
+        <result wizard:name="skip" wizard:resultCode="1" wizard:action="final_sim_setup" />
+        <result wizard:action="sim_carrier_setup" />
+    </WizardAction>
+    <WizardAction id="final_sim_setup" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.android.setupwizard.SIM_SETUP;B.isEsimFirst=true;end" wizard:node="contract:com.google.android.setupwizard.contract.carrier.SimSetupContract">
+        <result wizard:action="load_launcher_layout" />
+    </WizardAction>
+    <WizardAction id="load_work_account_intent" wizard:ifLifecycle="default" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.LOAD_ADD_ACCOUNT_INTENT;B.isQuickStart=true;B.showTapAndGo=false;B.isPropagateSsContext=false;B.is_work_profile_setup=true;end" wizard:node="contract:com.google.android.setupwizard.contract.account.LoadAddAccountIntentContract" />
+    <WizardAction id="work_account_setup" wizard:ifLifecycle="default" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.SECOND_ACCOUNT_SETUP;B.allowMultipleAccounts=true;end" wizard:node="contract:com.google.android.setupwizard.contract.account.AccountSetupWrapperContract">
+        <result wizard:name="unintentional_cancel" wizard:resultCode="102" wizard:action="work_rollback_auth_early_update" />
+        <result wizard:action="load_launcher_layout" />
+    </WizardAction>
+    <WizardAction id="work_rollback_auth_early_update" wizard:script="android.resource://com.google.android.pixel.setupwizard/raw/wizard_script_rollback_auth_early_update_flow">
+        <result wizard:action="load_work_account_intent" />
+    </WizardAction>
+    <WizardAction id="load_launcher_layout" wizard:ifLifecycle="default" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.LOAD_LAUNCHER_LAYOUT;end" wizard:node="contract:com.google.android.setupwizard.contract.user.LoadLauncherLayoutContract">
+        <result wizard:action="END_OF_SCRIPT" />
+    </WizardAction>
+    <WizardAction id="exit" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.android.setupwizard.EXIT;end" wizard:node="contract:com.google.android.libraries.onboarding.contracts.setupwizard.SetupWizardExitActivityContract" />
+    <WizardAction id="END_OF_SCRIPT" />
+</WizardScript>
