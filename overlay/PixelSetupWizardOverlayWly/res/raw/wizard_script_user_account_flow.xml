@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WizardScript xmlns:wizard="http://schemas.android.com/apk/res/com.google.android.setupwizard" wizard:version="2">
+    <WizardAction id="biometric" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.BIOMETRIC;end" wizard:node="contract:com.google.android.setupwizard.contract.user.BiometricLockWrapperContract">
+        <result wizard:name="skip" wizard:resultCode="1" wizard:action="google_services" />
+    </WizardAction>
+    <WizardAction id="lock_screen" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.LOCK_SCREEN;end" wizard:node="contract:com.google.android.setupwizard.contract.user.LockScreenWrapperContract" />
+    <WizardAction id="google_services" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.GOOGLE_SERVICES;end" wizard:node="contract:com.google.android.setupwizard.contract.user.GoogleServicesWrapperContract">
+        <result wizard:name="unintentional_cancel" wizard:resultCode="102" wizard:action="rollback_auth_early_update" />
+        <result wizard:action="search_selector" />
+    </WizardAction>
+    <WizardAction id="rollback_auth_early_update" wizard:script="android.resource://com.google.android.pixel.setupwizard/raw/wizard_script_rollback_auth_early_update_flow">
+        <result wizard:action="google_services" />
+    </WizardAction>
+    <WizardAction id="search_selector" wizard:uri="intent:#Intent;package=com.google.android.apps.setupwizard.searchselector;action=com.google.android.setupwizard.SELECT_SEARCH_ENGINE;end" wizard:node="contract:com.google.android.libraries.onboarding.contracts.setupwizard.searchselector.DseFlowControlContract" />
+    <WizardAction id="opa" wizard:ifFlow="UserAccountFlow" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.OPA_OPT_IN;end" wizard:node="contract:com.google.android.setupwizard.contract.account.OpaWrapperContract" />
+    <WizardAction id="suggested_actions" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.SUGGESTED_ACTIONS;end" wizard:node="contract:com.google.android.libraries.onboarding.contracts.setupwizard.user.SuggestedActionsWrapperContract" />
+    <WizardAction id="load_launcher_layout" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.LOAD_LAUNCHER_LAYOUT;end" wizard:node="contract:com.google.android.setupwizard.contract.user.LoadLauncherLayoutContract" />
+</WizardScript>

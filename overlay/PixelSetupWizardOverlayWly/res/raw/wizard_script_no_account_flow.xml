@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WizardScript xmlns:wizard="http://schemas.android.com/apk/res/com.google.android.setupwizard" wizard:version="2">
+    <WizardAction id="sim_setup_flow" wizard:script="android.resource://com.google.android.pixel.setupwizard/raw/wizard_script_sim_setup_flow" />
+    <WizardAction id="common_setup_flow" wizard:flow="WithConnectionFlow" wizard:script="android.resource://com.google.android.pixel.setupwizard/raw/wizard_script_common_flow" />
+    <WizardAction id="always_on_display_opt_in" wizard:ifLifecycle="deferred" wizard:uri="intent:#Intent;action=com.google.android.pixel.setupwizard.ALWAYS_ON_DISPLAY;end" wizard:node="contract:com.google.android.libraries.onboarding.contracts.pixelsetupwizard.AlwaysOnDisplayOptInContract" />
+    <WizardAction id="suggested_actions" wizard:ifLifecycle="deferred" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.SUGGESTED_ACTIONS;end" wizard:node="contract:com.google.android.setupwizard.contract.user.SuggestedActionsContract" />
+    <WizardAction id="load_launcher_layout" wizard:ifLifecycle="default" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.LOAD_LAUNCHER_LAYOUT;end" wizard:node="contract:com.google.android.setupwizard.contract.user.LoadLauncherLayoutContract" />
+</WizardScript>

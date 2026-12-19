@@ -91,7 +91,8 @@ PRODUCT_PACKAGES += \
     OPlusSettingsProviderResTarget \
     OPlusSettingsResTarget \
     OPlusSystemUIResTarget \
-    OPlusWifiResTarget
+    OPlusWifiResTarget \
+    PixelSetupWizardOverlayWly
 
 # Disable Crapware from EVER being installed by Googelle
 PRODUCT_PRODUCT_PROPERTIES += \

@@ -8,10 +8,12 @@
     <!-- Disable Setup Wizard PAI wrapper -->
     <component-override package="com.google.android.setupwizard">
         <component class=".account.PaiWrapper" enabled="false" />
+        <component class=".user.GestureIntroActivity" enabled="true" />
     </component-override>
 
     <!-- Disable Play Store background PAI/VPA downloader & post-setup prompts -->
     <component-override package="com.android.vending">
+        <component class="com.google.android.finsky.setup.VpaService" enabled="false" />
         <component class="com.google.android.finsky.setupui.VpaSelectionActivity" enabled="false" />
         <component class="com.google.android.finsky.setupui.VpaSelectionOptionalStepActivity" enabled="false" />
         <component class="com.google.android.finsky.setup.notifiers.PaiNotificationInteractionReceiver" enabled="false" />

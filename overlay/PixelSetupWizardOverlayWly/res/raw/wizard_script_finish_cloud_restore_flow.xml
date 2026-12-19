@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WizardScript xmlns:wizard="http://schemas.android.com/apk/res/com.google.android.setupwizard" wizard:version="2">
+    <WizardAction id="restore_progress" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.RESTORE_PROGRESS;end" wizard:node="contract:com.google.android.setupwizard.contract.restore.RestoreProgressContract">
+        <result wizard:name="retry" wizard:resultCode="2" wizard:action="restore_reset" />
+        <result wizard:name="skipped" wizard:resultCode="102" wizard:action="restore_finish" />
+        <result wizard:action="work_profile_setup" />
+    </WizardAction>
+    <WizardAction id="restore_reset" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.REMOVE_RESTORE_TOKEN;end" wizard:node="contract:com.google.android.setupwizard.contract.restore.RemoveRestoreTokenContract" />
+    <WizardAction id="restore_retry" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.RESTORE;end" wizard:node="contract:com.google.android.setupwizard.contract.restore.ChooseRestoreTokenWrapperContract">
+        <result wizard:name="skip" wizard:resultCode="1" wizard:action="load_launcher_layout" />
+        <result wizard:name="no_content" wizard:resultCode="2" wizard:action="load_launcher_layout" />
+    </WizardAction>
+    <WizardAction id="restore_retry_start" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.START_RESTORE;end" wizard:node="contract:com.google.android.setupwizard.contract.restore.StartLegacyRestoreContract">
+        <result wizard:action="restore_progress" />
+    </WizardAction>
+    <WizardAction id="restore_finish" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.RESTORE;B.handle_restore_errors=true;end" wizard:node="contract:com.google.android.setupwizard.contract.restore.ChooseRestoreTokenWrapperContract" />
+    <WizardAction id="work_profile_setup" wizard:ifLifecycle="default" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.android.setupwizard.WORK_PROFILE_SETUP;end" wizard:node="contract:com.google.android.setupwizard.contract.restore.WorkProfileSetupWrapperContract">
+        <result wizard:name="skip" wizard:resultCode="1" wizard:action="load_launcher_layout" />
+        <result wizard:name="no_work_profile" wizard:resultCode="104" wizard:action="load_launcher_layout" />
+        <result wizard:name="add_work_profile" wizard:resultCode="-1" wizard:action="load_work_account_intent" />
+        <result wizard:action="load_launcher_layout" />
+    </WizardAction>
+    <WizardAction id="load_work_account_intent" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.LOAD_ADD_ACCOUNT_INTENT;B.showTapAndGo=false;B.is_work_profile_setup=true;end" wizard:node="contract:com.google.android.setupwizard.contract.account.LoadAddAccountIntentContract" />
+    <WizardAction id="account_setup" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.ACCOUNT_SETUP;B.allowMultipleAccounts=true;end" wizard:node="contract:com.google.android.setupwizard.contract.account.AccountSetupWrapperContract">
+        <result wizard:name="unintentional_cancel" wizard:resultCode="102" wizard:action="work_rollback_auth_early_update" />
+        <result wizard:action="load_launcher_layout" />
+    </WizardAction>
+    <WizardAction id="work_rollback_auth_early_update" wizard:script="android.resource://com.google.android.pixel.setupwizard/raw/wizard_script_rollback_auth_early_update_flow">
+        <result wizard:action="load_work_account_intent" />
+    </WizardAction>
+    <WizardAction id="load_launcher_layout" wizard:ifLifecycle="default" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.LOAD_LAUNCHER_LAYOUT;end" wizard:node="contract:com.google.android.setupwizard.contract.user.LoadLauncherLayoutContract" />
+</WizardScript>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WizardScript xmlns:wizard="http://schemas.android.com/apk/res/com.google.android.setupwizard" wizard:version="2">
+    <WizardAction id="check_user_unlock_dpm_user_complete" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.android.setupwizard.CHECK_USER_UNLOCK;end" wizard:node="contract:com.google.android.setupwizard.contract.user.CheckUserUnlockContract">
+    </WizardAction>
+    <WizardAction id="gms_checkin" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.GMS_CHECKIN;end" wizard:node="contract:com.google.android.setupwizard.contract.network.GmsCheckinContract" />
+    <WizardAction id="check_frp" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.CHECK_FRP;end" wizard:node="contract:com.google.android.setupwizard.contract.account.CheckFrpContract">
+        <result wizard:name="load_account_intent_frp_to_resolve_frp" wizard:resultCode="101" wizard:action="load_account_intent_frp" />
+        <result wizard:action="account_added_check" />
+    </WizardAction>
+    <WizardAction id="load_account_intent_frp" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.LOAD_ADD_ACCOUNT_INTENT;B.showTapAndGo=false;B.resolveFrpOnly=true;end" wizard:node="contract:com.google.android.setupwizard.contract.account.LoadAddAccountIntentContract" />
+    <WizardAction id="resolve_frp" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.ACCOUNT_SETUP;B.finishWhenDone=true;end" wizard:node="contract:com.google.android.setupwizard.contract.account.AccountSetupWrapperContract">
+        <result wizard:name="unintentional_cancel" wizard:resultCode="102" wizard:action="rollback_auth_early_update" />
+        <result wizard:action="account_added_check" />
+    </WizardAction>
+    <WizardAction id="rollback_auth_early_update" wizard:script="android.resource://com.google.android.pixel.setupwizard/raw/wizard_script_rollback_auth_early_update_flow">
+        <result wizard:action="load_account_intent_frp" />
+    </WizardAction>
+    <WizardAction id="account_added_check" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.ACCOUNT_CHECK;end" wizard:node="contract:com.google.android.setupwizard.contract.network.GmsAccountCheckinContract">
+        <result wizard:name="no_accounts_added" wizard:resultCode="1" wizard:action="google_services" />
+        <result wizard:name="account_added" wizard:action="oem_post_setup" />
+    </WizardAction>
+    <WizardAction id="google_services" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.GOOGLE_SERVICES;end" wizard:node="contract:com.google.android.setupwizard.contract.user.GoogleServicesWrapperContract" />
+    <WizardAction id="oem_post_setup" wizard:uri="intent:#Intent;action=com.android.setupwizard.OEM_POST_SETUP;end" wizard:node="contract:com.google.android.libraries.onboarding.contracts.setupwizard.OemPostSetupContract">
+    </WizardAction>
+    <WizardAction id="enterprise_finalization_flow" wizard:script="android.resource://com.google.android.pixel.setupwizard/raw/wizard_script_post_dpm_provision_finalization_flow">
+    </WizardAction>
+    <WizardAction id="kid_post_setup" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.KID_POST_SETUP;end" wizard:node="contract:com.google.android.setupwizard.contract.account.KidPostSetupWrapperContract" />
+    <WizardAction id="day_night_mode_setup" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.DAY_NIGHT_MODE_SETUP;end" wizard:node="contract:com.google.android.setupwizard.contract.user.DarkModeContract" />
+    <WizardAction id="gestural_nav_education" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.GESTURAL_NAV_EDUCATION;end" wizard:node="contract:com.google.android.libraries.onboarding.contracts.pixelsetupwizard.GesturalNavWrapperContract" />
+    <WizardAction id="exit" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.android.setupwizard.EXIT;end" wizard:node="contract:com.google.android.libraries.onboarding.contracts.setupwizard.SetupWizardExitActivityContract" />
+</WizardScript>
