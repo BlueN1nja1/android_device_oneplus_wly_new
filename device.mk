@@ -83,7 +83,7 @@ PRODUCT_COPY_FILES += \
 
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
-    $(LOCAL_PATH)/overlay-infinity
+    $(LOCAL_PATH)/overlay-rr
 
 PRODUCT_PACKAGES += \
     KeyHandlerResTarget \

@@ -5,4 +5,4 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/infinity_wly.mk
+    $(LOCAL_DIR)/rr_wly.mk
