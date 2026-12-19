@@ -42,8 +42,8 @@
             </point>
         </sdrHdrRatioMap>
     </highBrightnessMode>
-    <screenBrightnessRampFastDecrease>0.7047244</screenBrightnessRampFastDecrease>
-    <screenBrightnessRampFastIncrease>0.7047244</screenBrightnessRampFastIncrease>
+    <screenBrightnessRampFastDecrease>0.8047244</screenBrightnessRampFastDecrease>
+    <screenBrightnessRampFastIncrease>0.8047244</screenBrightnessRampFastIncrease>
     <screenBrightnessRampSlowDecrease>0.24</screenBrightnessRampSlowDecrease>
     <screenBrightnessRampSlowIncrease>0.24</screenBrightnessRampSlowIncrease>
     <screenBrightnessRampIncreaseMaxMillis>2000</screenBrightnessRampIncreaseMaxMillis>
