@@ -135,7 +135,7 @@
     </WizardAction>
     <WizardAction id="kid_post_setup" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.KID_POST_SETUP;end" wizard:node="contract:com.google.android.setupwizard.contract.account.KidPostSetupWrapperContract" />
     <WizardAction id="day_night_mode_setup" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.DAY_NIGHT_MODE_SETUP;end" wizard:node="contract:com.google.android.setupwizard.contract.user.DarkModeContract" />
-    <WizardAction id="gestural_nav_education" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.GESTURAL_NAV_EDUCATION;end" wizard:node="contract:com.google.android.libraries.onboarding.contracts.pixelsetupwizard.GesturalNavWrapperContract" />
+    <WizardAction id="gestural_nav_education" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.GESTURAL_NAV_EDUCATION;end" />
     <WizardAction id="parental_setup" wizard:ifLifecycle="default" wizard:uri="intent:#Intent;action=com.google.android.pixel.setupwizard.PARENTAL_SETUP_WRAPPER;end" wizard:node="contract:com.google.android.libraries.onboarding.contracts.pixelsetupwizard.ParentalNoticeWrapperContract" />
     <WizardAction id="exit" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.android.setupwizard.EXIT;end" wizard:node="contract:com.google.android.libraries.onboarding.contracts.setupwizard.SetupWizardExitActivityContract">
         <result wizard:action="END_OF_SCRIPT" />

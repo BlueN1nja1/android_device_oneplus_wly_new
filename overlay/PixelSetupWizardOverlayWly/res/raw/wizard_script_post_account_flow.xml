@@ -20,17 +20,13 @@
     </WizardAction>
     <WizardAction id="AFTER_PERSONALIZATION" />
     <WizardAction id="get_current_restore_flow_to_finish" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.GET_RESTORE_FLOW;end" wizard:node="contract:com.google.android.setupwizard.contract.restore.GetRestoreFlowContract">
-        <result wizard:name="resotre_with_usb_flow" wizard:resultCode="103" wizard:action="usb_migration_final_hold" />
+        <result wizard:name="resotre_with_usb_flow" wizard:resultCode="103" wizard:action="load_launcher_layout" />
         <result wizard:name="finish_device_restore" wizard:resultCode="105" wizard:action="finish_restore" />
         <result wizard:name="finish_cloud_restore" wizard:resultCode="107" wizard:action="finish_restore" />
         <result wizard:action="load_launcher_layout" />
     </WizardAction>
     <WizardAction id="finish_restore" wizard:script="android.resource://com.google.android.pixel.setupwizard/raw/wizard_script_finish_cloud_restore_flow">
         <result wizard:action="END_OF_SCRIPT" />
-    </WizardAction>
-    <WizardAction id="usb_migration_final_hold" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.USB_MIGRATION_FINAL_HOLD;end" wizard:node="contract:com.google.android.setupwizard.contract.restore.D2dMigrationFinalHoldWrapperContract">
-        <result wizard:name="setup_work_profile" wizard:resultCode="110" wizard:action="load_work_account_intent" />
-        <result wizard:action="load_launcher_layout" />
     </WizardAction>
     <WizardAction id="load_work_account_intent" wizard:ifLifecycle="default" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.LOAD_ADD_ACCOUNT_INTENT;B.showTapAndGo=false;B.is_work_profile_setup=true;end" wizard:node="contract:com.google.android.setupwizard.contract.account.LoadAddAccountIntentContract" />
     <WizardAction id="work_account_setup" wizard:ifLifecycle="default" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.SECOND_ACCOUNT_SETUP;B.allowMultipleAccounts=true;end">

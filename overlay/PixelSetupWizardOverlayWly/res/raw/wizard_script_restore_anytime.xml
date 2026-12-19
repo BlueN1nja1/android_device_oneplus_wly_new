@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WizardScript xmlns:wizard="http://schemas.android.com/apk/res/com.google.android.setupwizard" wizard:version="2">
+    <WizardAction id="restore_intro" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.android.setupwizard.RESTORE_INTRO;end">
+        <result wizard:name="no_source_device" wizard:resultCode="101" wizard:action="connect_and_update" />
+        <result wizard:name="ios_source_device_before" wizard:resultCode="102" wizard:action="connect_and_update" />
+        <result wizard:name="user_back" wizard:resultCode="103" wizard:action="exit" />
+    </WizardAction>
+    <WizardAction id="device_pairing" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.android.setupwizard.DEVICE_PAIRING;end" wizard:node="contract:com.google.android.setupwizard.contract.pairing.DevicePairingWrapperContract">
+        <result wizard:name="invalid_source_device" wizard:resultCode="105" wizard:action="source_device_error" />
+        <result wizard:name="invalid_source_device_unknown_reason" wizard:resultCode="106" wizard:action="source_device_error" />
+        <result wizard:name="source_device_do" wizard:resultCode="107" wizard:action="source_device_error" />
+        <result wizard:name="wrong_source_device" wizard:resultCode="108" wizard:action="source_device_error" />
+        <result wizard:name="source_device_too_old" wizard:resultCode="109" wizard:action="source_device_error" />
+        <result wizard:name="os_migration_flow" wizard:resultCode="200" wizard:action="os_migration_transfer_wifi_and_connection_completion" />
+        <result wizard:action="transfer_wifi_info" />
+    </WizardAction>
+    <WizardAction id="source_device_error" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.android.setupwizard.SOURCE_DEVICE_ERROR;end">
+        <result wizard:action="exit" />
+    </WizardAction>
+    <WizardAction id="os_migration_transfer_wifi_and_connection_completion" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.WAIT;S.taskClassName=com.google.android.libraries.onboarding.contracts.smartdevice.WifiTransferAndConnectionTaskContract;end" wizard:node="contract:com.google.android.libraries.onboarding.contracts.smartdevice.WifiTransferAndConnectionTaskContract">
+        <result wizard:name="success" wizard:resultCode="101" wizard:action="connect_and_update" />
+        <result wizard:name="wifi_connection_failure" wizard:resultCode="102" wizard:action="set_os_migration_fallback" />
+        <result wizard:name="attestation_failure" wizard:resultCode="103" wizard:action="set_os_migration_fallback" />
+        <result wizard:name="bandwidth_upgrade_failure" wizard:resultCode="104" wizard:action="set_os_migration_fallback" />
+        <result wizard:name="unknown_failure" wizard:resultCode="105" wizard:action="set_os_migration_fallback" />
+    </WizardAction>
+    <WizardAction id="set_os_migration_fallback" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.android.setupwizard.SET_OS_MIGRATION_FALLBACK;end" wizard:node="contract:com.google.android.setupwizard.contract.pairing.SetOsMigrationFallbackContract">
+        <result wizard:action="connect_and_update" />
+    </WizardAction>
+    <WizardAction id="transfer_wifi_info" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.TRANSFER_WIFI_INFO;end" wizard:node="contract:com.google.android.setupwizard.contract.network.TransferWifiInfoContract" />
+    <WizardAction id="connect_and_update" wizard:flow="RestoreAnytimeFlow" wizard:script="android.resource://com.google.android.pixel.setupwizard/raw/wizard_script_connect_and_update_flow">
+        <result wizard:name="no_connection" wizard:resultCode="1" wizard:action="no_connection_page" />
+        <result wizard:action="orchestrated_play_early_update_task" />
+    </WizardAction>
+    <WizardAction id="no_connection_page" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.NO_CONNECTION;end">
+        <result wizard:action="exit" />
+    </WizardAction>
+    <WizardAction id="orchestrated_play_early_update_task" wizard:node="contract:com.google.android.setupwizard.contract.update.EarlyUpdateTaskContract">
+        <dependencies>
+            <allOf>
+                <dependency wizard:action="orchestrated_phenotype_sync" />
+            </allOf>
+        </dependencies>
+    </WizardAction>
+    <WizardAction id="check_os_migration_kill_switch" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.android.setupwizard.CHECK_OS_MIGRATION_KILL_SWITCH;end" wizard:node="contract:com.google.android.setupwizard.contract.osmigration.CheckOsMigrationKillSwitchContract" />
+    <WizardAction id="check_os_migration_to_skip_account" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.android.setupwizard.CHECK_OS_MIGRATION;end" wizard:node="contract:com.google.android.setupwizard.contract.osmigration.CheckOsMigrationContract">
+        <result wizard:name="os_migration_flow" wizard:resultCode="101" wizard:action="start_restore" />
+    </WizardAction>
+    <WizardAction id="quick_start_transfer_account_flow" wizard:script="android.resource://com.google.android.pixel.setupwizard/raw/wizard_script_quick_start_transfer_account_flow" />
+    <WizardAction id="start_restore" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.ACTION_START_RESTORE;end" wizard:node="contract:com.google.android.setupwizard.contract.restore.StartRestoreWrapperContract">
+        <result wizard:name="skip_restore" wizard:resultCode="104" wizard:action="exit" />
+    </WizardAction>
+    <WizardAction id="check_os_migration_to_transfer_account" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.android.setupwizard.CHECK_OS_MIGRATION;end" wizard:node="contract:com.google.android.setupwizard.contract.osmigration.CheckOsMigrationContract">
+        <result wizard:name="os_migration_flow" wizard:resultCode="101" wizard:action="os_migration_transfer_account_flow" />
+        <result wizard:action="google_services" />
+    </WizardAction>
+    <WizardAction id="os_migration_transfer_account_flow" wizard:script="android.resource://com.google.android.pixel.setupwizard/raw/wizard_script_quick_start_transfer_account_flow" />
+    <WizardAction id="google_services" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.GOOGLE_SERVICES;end">
+    </WizardAction>
+    <WizardAction id="check_transfer_status" wizard:node="contract:com.google.android.libraries.onboarding.contracts.restore.CheckTransferStatusTaskContract">
+        <dependencies>
+            <allOf>
+                <dependency wizard:action="orchestrated_play_early_update_task" />
+            </allOf>
+        </dependencies>
+    </WizardAction>
+    <WizardAction id="check_os_migration_to_transfer_esim" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.android.setupwizard.CHECK_OS_MIGRATION;end" wizard:node="contract:com.google.android.setupwizard.contract.osmigration.CheckOsMigrationContract">
+        <result wizard:name="os_migration_flow" wizard:resultCode="101" wizard:action="os_migration_esim_transfer" />
+        <result wizard:action="kid_post_setup" />
+    </WizardAction>
+    <WizardAction id="os_migration_esim_transfer" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.QUICK_START_ESIM_SETUP;B.com.android.onboarding.showFinalScreenOnBreakout=true;end" wizard:node="contract:com.google.android.setupwizard.contract.carrier.QuickSetupEsimSetupWrapperContract" />
+    <WizardAction id="sim_carrier_setup" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.android.setupwizard.CARRIER_SETUP;B.com.android.onboarding.canUseBackgroundTasks=false;B.isEsimFirst=true;B.com.android.onboarding.showFinalScreenOnBreakout=true;end" wizard:node="contract:com.google.android.setupwizard.contract.carrier.CarrierSetupWrapperContract">
+        <result wizard:name="all_subscriptions_completed" wizard:resultCode="98765" wizard:action="final_sim_setup" />
+        <result wizard:name="skip" wizard:resultCode="1" wizard:action="final_sim_setup" />
+        <result wizard:action="sim_carrier_setup" />
+    </WizardAction>
+    <WizardAction id="final_sim_setup" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.android.setupwizard.SIM_SETUP;B.isEsimFirst=true;end" wizard:node="contract:com.google.android.setupwizard.contract.carrier.SimSetupContract">
+    </WizardAction>
+    <WizardAction id="kid_post_setup" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.KID_POST_SETUP;end" />
+    <WizardAction id="all_set" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.All_SET;end" wizard:node="contract:com.google.android.setupwizard.contract.user.AllSetContract" />
+    <WizardAction id="exit" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.android.setupwizard.EXIT;end" />
+</WizardScript>

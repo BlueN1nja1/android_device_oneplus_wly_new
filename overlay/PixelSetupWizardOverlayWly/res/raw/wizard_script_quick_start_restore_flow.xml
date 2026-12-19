@@ -60,15 +60,6 @@
     </WizardAction>
     <WizardAction id="suggested_actions" wizard:ifLifecycle="deferred" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.SUGGESTED_ACTIONS;end" wizard:node="contract:com.google.android.libraries.onboarding.contracts.setupwizard.user.SuggestedActionsWrapperContract" />
     <WizardAction id="AFTER_PERSONALIZATION" wizard:ifLifecycle="default" />
-    <WizardAction id="finish_restore" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.ACTION_FINISH_RESTORE;end" wizard:node="contract:com.google.android.setupwizard.contract.restore.FinishRestoreWrapperContract">
-        <dependencies>
-            <allOf>
-                <dependency wizard:action="check_transfer_status" />
-            </allOf>
-        </dependencies>
-        <result wizard:name="setup_work_profile" wizard:resultCode="101" wizard:action="load_work_account_intent" />
-        <result wizard:action="check_os_migration_after_finish_restore" />
-    </WizardAction>
     <WizardAction id="check_os_migration_after_finish_restore" wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.android.setupwizard.CHECK_OS_MIGRATION;end" wizard:node="contract:com.google.android.setupwizard.contract.osmigration.CheckOsMigrationContract">
         <result wizard:name="os_migration_flow" wizard:resultCode="101" wizard:action="quick_start_esim_transfer" />
         <result wizard:action="load_launcher_layout" />
