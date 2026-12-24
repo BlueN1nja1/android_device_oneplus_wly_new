@@ -38,7 +38,7 @@ PRODUCT_BRAND := OnePlus
 PRODUCT_MODEL := NE2213
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="qssi-user 16 BP2A.250605.015 S.3c11fd8-181a3a9-17c6449 release-keys" \
+    BuildDesc="NE2213-user 16 BP2A.250605.015 S.3c11fd8-181a3a9-17c6449 release-keys" \
     BuildFingerprint=OnePlus/NE2213/OP516FL1:16/BP2A.250605.015/S.3c11fd8-181a3a9-17c6449:user/release-keys \
     DeviceName=OP516FL1 \
     DeviceProduct=NE2213 \
